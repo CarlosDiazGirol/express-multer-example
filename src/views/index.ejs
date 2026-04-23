@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multer + Mongo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <h1>Subir imagen y texto</h1>
+
+    <form action="/crear" method="POST" enctype="multipart/form-data" required>
+      <input type="text" name="texto" placeholder="Escribe un texto" required/>
+      <input type="file" name="imagen" accept="image/*" />
+      <button type="submit">Guardar</button>
+    </form>
+
+    <% if (error) { %>
+    <p><%= error %></p>
+    <% } %>
+
+    <% if (posts.length === 0) { %>
+    <p>No hay elementos guardados.</p>
+    <% } %>
+
+    <% posts.forEach(post => { %>
+    <div class="card">
+      <p><%= post.texto %></p>
+      <img src="/uploads/<%= post.imagen %>" alt="Imagen subida" />
+    </div>
+    <% }) %>
+  </body>
+  </html>
